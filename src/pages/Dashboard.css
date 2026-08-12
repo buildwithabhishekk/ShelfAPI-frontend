@@ -1,0 +1,74 @@
+.dashboard {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+    padding: var(--space-6) var(--space-4);
+  }
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-info h2 {
+  margin-bottom: var(--space-1);
+}
+.user-info-email {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+.user-info-meta {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  margin-top: var(--space-1);
+}
+
+.dashboard-section {
+  margin-top: var(--space-8);
+}
+.dashboard-section h3 {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+}
+
+.dash-status {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.recent-docs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.recent-docs-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+.recent-docs-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--color-text);
+}
+.recent-docs-list a:hover {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+.recent-doc-title {
+  font-weight: 500;
+}
+.recent-doc-tags {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
