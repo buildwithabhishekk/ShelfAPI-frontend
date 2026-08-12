@@ -191,6 +191,27 @@ img {
   color: var(--color-danger);
 }
 
+/* Shared by CreateDocModal, UpdateDocModal, DeleteConfirmModal */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* The file-upload UI is deliberately visible but non-functional — POST /docs
+   only accepts { title, desc, tags } today. Kept in the layout (not hidden)
+   so nothing needs restructuring once a real upload endpoint exists. */
+.file-upload-disabled {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  background: var(--color-bg);
+}
+
 /* Visible keyboard focus everywhere, not just form fields */
 :focus-visible {
   outline: 2px solid var(--color-primary);

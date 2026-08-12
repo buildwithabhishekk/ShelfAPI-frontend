@@ -7,6 +7,7 @@ export const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const fetchUser = useCallback(async () => {
     const { ok, data } = await usersService.getCurrent();
@@ -28,6 +29,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     function handleExpired() {
       setUser(null);
+      setSessionExpired(true);
     }
     window.addEventListener('shelfapi:auth-expired', handleExpired);
     return () => window.removeEventListener('shelfapi:auth-expired', handleExpired);
@@ -37,6 +39,7 @@ export function AuthProvider({ children }) {
     async (email, password) => {
       const result = await authService.login(email, password);
       if (result.ok) {
+        setSessionExpired(false); // they're back in — the notice has served its purpose
         // ASSUMPTION: POST /auth/login's 200 body is "LOGIN_SUCCESSFUL", a
         // bare status string, not the user object — so a follow-up
         // GET /users is required to actually populate `user`. If the
@@ -77,6 +80,7 @@ export function AuthProvider({ children }) {
     user,
     isAuthenticated: !!user,
     loading,
+    sessionExpired,
     login,
     signup,
     logout,

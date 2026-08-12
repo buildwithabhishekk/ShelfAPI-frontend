@@ -1,0 +1,28 @@
+.document-detail {
+  padding: var(--space-8) var(--space-6);
+  max-width: 720px;
+}
+.document-detail-back {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.document-detail h1 {
+  margin-bottom: var(--space-3);
+}
+.document-detail-desc {
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  white-space: pre-wrap;
+}
+.document-detail-tags {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.document-detail-actions {
+  display: flex;
+  gap: var(--space-3);
+}

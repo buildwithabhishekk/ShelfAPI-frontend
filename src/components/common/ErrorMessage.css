@@ -1,0 +1,10 @@
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  text-align: center;
+}

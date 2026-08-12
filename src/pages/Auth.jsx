@@ -6,7 +6,7 @@ import SignupForm from '../components/auth/SignupForm';
 import './Auth.css';
 
 export default function Auth() {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, sessionExpired } = useAuth();
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [notice, setNotice] = useState(null);
   const [prefillEmail, setPrefillEmail] = useState('');
@@ -29,6 +29,10 @@ export default function Auth() {
     setNotice('Account created — log in to continue.');
     setMode('login');
   }
+
+  // Local `notice` (e.g. signup success) takes priority when both happen to
+  // be true; sessionExpired only makes sense to surface on the Login tab.
+  const showExpiredNotice = !notice && sessionExpired && mode === 'login';
 
   return (
     <div className="auth-page container">
@@ -55,6 +59,9 @@ export default function Auth() {
         </div>
 
         {notice && <p className="auth-notice">{notice}</p>}
+        {showExpiredNotice && (
+          <p className="auth-notice auth-notice--warning">Your session has expired. Please log in again.</p>
+        )}
 
         {mode === 'login' ? (
           <LoginForm initialEmail={prefillEmail} />
