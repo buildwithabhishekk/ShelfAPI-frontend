@@ -16,9 +16,9 @@ export const docsService = {
   // written in API.md ("Date asc" / "Date desc") — confirm the real accepted
   // values once known; this is the one place that needs updating if wrong.
   list: ({ q, filter, sort, page, limit } = {}) =>
-    api.get(`/docs${buildQuery({ q, filter, sort, page, limit })}`),
-  get: (id) => api.get(`/docs/${id}`),
-  create: (doc) => api.post('/docs', doc), // { title, desc, tags }
-  update: (id, doc) => api.patch(`/docs/${id}`, doc),
-  remove: (id) => api.delete(`/docs/${id}`),
+    api.get(`/api/docs${buildQuery({ q, filter, sort, page, limit })}`),
+  get: (id) => api.get(`/api/docs/${id}`),
+  create: (doc) => api.post('/api/docs', doc), // { title, desc, tags }
+  update: (id, doc) => api.patch(`/api/docs/${id}`, doc),
+  remove: (id) => api.delete(`/api/docs/${id}`),
 };
