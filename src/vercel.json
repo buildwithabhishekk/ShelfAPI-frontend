@@ -1,0 +1,12 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/:path*",
+            "destination": "https://api.codewithabhishek.in/api/:path*"
+        },
+        {
+            "source": "/docs/:path*",
+            "destination": "https://api.codewithabhishek.in/docs/:path*"
+        }
+    ]
+}

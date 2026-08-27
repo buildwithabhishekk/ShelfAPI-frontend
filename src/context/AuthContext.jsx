@@ -1,6 +1,6 @@
-import { createContext, useState, useEffect, useCallback } from 'react';
-import { authService } from '../services/auth';
-import { usersService } from '../services/users';
+import { createContext, useState, useEffect, useCallback } from "react";
+import { authService } from "../services/auth";
+import { usersService } from "../services/users";
 
 export const AuthContext = createContext(null);
 
@@ -31,8 +31,9 @@ export function AuthProvider({ children }) {
       setUser(null);
       setSessionExpired(true);
     }
-    window.addEventListener('shelfapi:auth-expired', handleExpired);
-    return () => window.removeEventListener('shelfapi:auth-expired', handleExpired);
+    window.addEventListener("shelfapi:auth-expired", handleExpired);
+    return () =>
+      window.removeEventListener("shelfapi:auth-expired", handleExpired);
   }, []);
 
   const login = useCallback(
@@ -49,15 +50,16 @@ export function AuthProvider({ children }) {
       }
       return result;
     },
-    [fetchUser]
+    [fetchUser],
   );
 
-  const signup = useCallback((email, password, name) => {
-    // Deliberately does NOT touch auth state — POST /auth/signup sets no
-    // cookies per the contract, so there's nothing to log in with yet.
-    // Per Stage 1 §5.3: the Auth page switches to the Login tab on success,
-    // it doesn't redirect to the dashboard. Revisit if that's wrong.
-    return authService.signup(email, password, name);
+  const signup = useCallback(async (email, password, name) => {
+    const { ok, data } = await authService.signup(email, password, name);
+    if (ok) {
+      setUser(data);
+      setStatus("authed");
+    }
+    return { ok, data };
   }, []);
 
   const logout = useCallback(async () => {
