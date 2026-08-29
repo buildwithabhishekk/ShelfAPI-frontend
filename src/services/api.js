@@ -9,7 +9,7 @@
   // dead" — not "session expired mid-use." Retrying these through the refresh
   // flow would either loop forever (/auth/refresh) or paper over a genuine
   // login failure (/auth/login, /auth/signup).
-  const NO_REFRESH_PATHS = ['/auth/login', '/auth/signup', '/auth/refresh'];
+  const NO_REFRESH_PATHS = ['/api/auth/login', '/api/auth/signup', '/api/auth/refresh'];
 
   // Shared in-flight refresh promise, not just a boolean flag — if two requests
   // 401 at nearly the same moment (e.g. dashboard firing GET /users and
@@ -45,7 +45,7 @@
 
   function attemptRefresh() {
     if (!refreshPromise) {
-      refreshPromise = rawRequest('/auth/refresh', { method: 'POST' })
+      refreshPromise = rawRequest('/api/auth/refresh', { method: 'POST' })
         .then(({ response }) => response.ok)
         .catch(() => false)
         .finally(() => {
