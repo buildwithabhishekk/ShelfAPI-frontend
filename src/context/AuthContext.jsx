@@ -54,12 +54,12 @@ export function AuthProvider({ children }) {
   );
 
   const signup = useCallback(async (email, password, name) => {
-    const { ok, data } = await authService.signup(email, password, name);
-    if (ok) {
-      setUser(data);
-      setStatus("authed");
+    const result = await authService.signup(email, password, name);
+    if (result.ok) {
+      setUser(result.data);
+      setSessionExpired(false);
     }
-    return { ok, data };
+    return result;
   }, []);
 
   const logout = useCallback(async () => {
