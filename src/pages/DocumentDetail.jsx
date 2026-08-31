@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { docsService } from '../services/docs';
-import UpdateDocModal from '../components/docs/UpdateDocModal';
-import DeleteConfirmModal from '../components/docs/DeleteConfirmModal';
-import LoadingSpinner from '../components/common/LoadingSpinner';
-import EmptyState from '../components/common/EmptyState';
-import './DocumentDetail.css';
+import { useEffect, useState, useCallback } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { docsService } from "../services/docs";
+import UpdateDocModal from "../components/docs/UpdateDocModal";
+import DeleteConfirmModal from "../components/docs/DeleteConfirmModal";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+import EmptyState from "../components/common/EmptyState";
+import "./DocumentDetail.css";
 
 export default function DocumentDetail() {
   const { id } = useParams();
@@ -21,7 +21,7 @@ export default function DocumentDetail() {
     setLoading(true);
     const { ok, status, data } = await docsService.get(id);
     if (ok) {
-      setDoc(data?.doc ?? null);
+      setDoc(data ?? null);
     } else if (status === 404) {
       setNotFound(true);
     }
@@ -41,7 +41,7 @@ export default function DocumentDetail() {
 
   function handleDeleted() {
     setDeleteOpen(false);
-    navigate('/docs');
+    navigate("/docs");
   }
 
   if (loading) return <LoadingSpinner label="Loading document…" />;
@@ -81,17 +81,35 @@ export default function DocumentDetail() {
       )}
 
       <div className="document-detail-actions">
-        <button type="button" className="btn btn-secondary" onClick={() => setEditOpen(true)}>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => setEditOpen(true)}
+        >
           Edit
         </button>
-        <button type="button" className="btn btn-danger" onClick={() => setDeleteOpen(true)}>
+        <button
+          type="button"
+          className="btn btn-danger"
+          onClick={() => setDeleteOpen(true)}
+        >
           Delete
         </button>
       </div>
 
-      {editOpen && <UpdateDocModal doc={doc} onClose={() => setEditOpen(false)} onUpdated={handleUpdated} />}
+      {editOpen && (
+        <UpdateDocModal
+          doc={doc}
+          onClose={() => setEditOpen(false)}
+          onUpdated={handleUpdated}
+        />
+      )}
       {deleteOpen && (
-        <DeleteConfirmModal doc={doc} onClose={() => setDeleteOpen(false)} onDeleted={handleDeleted} />
+        <DeleteConfirmModal
+          doc={doc}
+          onClose={() => setDeleteOpen(false)}
+          onDeleted={handleDeleted}
+        />
       )}
     </div>
   );
