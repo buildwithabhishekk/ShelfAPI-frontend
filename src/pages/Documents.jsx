@@ -32,10 +32,16 @@ export default function Documents() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { ok, data } = await docsService.list({ q, filter, sort, page, limit: DEFAULT_LIMIT });
+    const { ok, data } = await docsService.list({
+      q,
+      filter,
+      sort,
+      page,
+      limit: DEFAULT_LIMIT,
+    });
     if (ok) {
-      setDocs(data?.docs ?? []);
-      setMeta(data?.meta ?? null);
+      setDocs(data ?? []);
+      setMeta(null); 
       setError(false);
     } else {
       setError(true);
